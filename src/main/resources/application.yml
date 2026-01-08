@@ -1,0 +1,34 @@
+server:
+    port: 8081
+
+spring:
+    datasource:
+        url: jdbc:mysql://211.90.240.240:30004/mqdb?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+        username: root
+        password: 1234qwer
+        driver-class-name: com.mysql.cj.jdbc.Driver
+
+mybatis:
+    mapper-locations: classpath:/mapper/*.xml
+    configuration:
+        map-underscore-to-camel-case: true
+
+management:
+    endpoints:
+        web:
+            exposure:
+                include: health,info,metrics,prometheus
+    endpoint:
+        health:
+            show-details: always
+
+rocketmq:
+    name-server: 211.90.240.240:30040
+    topic: test-apisix
+    consumer:
+        group: apisix_group
+        consume-from-timestamp: "20240101000000"
+        thread-min: 10
+        thread-max: 30
+        batch-size: 1
+        max-reconsume-times: 16

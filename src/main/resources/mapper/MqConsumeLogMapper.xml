@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ningtang.maas.mq2data.mapper.MqConsumeLogMapper">
+
+    <insert id="insert" parameterType="com.ningtang.maas.mq2data.model.MqConsumeLog">
+        INSERT INTO mq_consume_log
+        (
+            msg_id,
+            mass_auth_token,
+            topic,
+            tags,
+            message_keys,
+            body,
+            route_id,
+            prompt_tokens,
+            completion_tokens,
+            total_tokens
+        )
+        VALUES
+            (
+                #{msgId},
+                #{massAuthToken},
+                #{topic},
+                #{tags},
+                #{messageKeys},
+                #{body},
+                #{routeId},
+                #{promptTokens},
+                #{completionTokens},
+                #{totalTokens}
+            )
+    </insert>
+
+</mapper>
