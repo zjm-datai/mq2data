@@ -10,8 +10,10 @@ public class ParseResult {
     private Status status;
     private String note;
 
+    private Integer recordIndex;
+
     private String routeId;
-    private String massAuthToken;
+    private String maasAuthToken;
     private Integer httpStatus;
 
     private Integer promptTokens;

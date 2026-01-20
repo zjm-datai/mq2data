@@ -5,32 +5,42 @@
 
 <mapper namespace="com.ningtang.maas.mq2data.mapper.MqConsumeLogMapper">
 
-    <insert id="insert" parameterType="com.ningtang.maas.mq2data.model.MqConsumeLog">
+    <insert id="insert" parameterType="com.ningtang.maas.mq2data.model.MqConsumeLog" useGeneratedKeys="true" keyProperty="id">
         INSERT INTO mq_consume_log
         (
             msg_id,
-            mass_auth_token,
+            record_index,
             topic,
             tags,
             message_keys,
             body,
             route_id,
+            maas_auth_token,
+            http_status,
             prompt_tokens,
             completion_tokens,
-            total_tokens
+            total_tokens,
+            parse_status,
+            parse_note,
+            create_time
         )
         VALUES
             (
                 #{msgId},
-                #{massAuthToken},
+                #{recordIndex},
                 #{topic},
                 #{tags},
                 #{messageKeys},
                 #{body},
                 #{routeId},
+                #{maasAuthToken},
+                #{httpStatus},
                 #{promptTokens},
                 #{completionTokens},
-                #{totalTokens}
+                #{totalTokens},
+                #{parseStatus},
+                #{parseNote},
+                NOW()
             )
     </insert>
 

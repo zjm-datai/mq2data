@@ -44,11 +44,20 @@ public class ApisixLogConsumer {
         consumer.subscribe(props.getTopic(), "*");
 
         consumer.registerMessageListener((List<MessageExt> msgs, ConsumeConcurrentlyContext ctx) -> {
+
+            boolean needRetry = false;
+
             for (MessageExt msg : msgs) {
                 boolean ok = service.handle(msg);
-                if (!ok) return ConsumeConcurrentlyStatus.RECONSUME_LATER;
+                if (!ok) {
+                    needRetry = true;
+                    // 不要 break/return，继续把本批其它消息处理掉
+                }
             }
-            return ConsumeConcurrentlyStatus.CONSUME_SUCCESS;
+
+            return needRetry
+                    ? ConsumeConcurrentlyStatus.RECONSUME_LATER
+                    : ConsumeConcurrentlyStatus.CONSUME_SUCCESS;
         });
 
         consumer.start();

@@ -9,6 +9,8 @@ public class MqConsumeLog {
     private String maasAuthToken;
 
     private String msgId;
+    private Integer recordIndex;
+
     private String topic;
     private String tags;
     private String messageKeys;
@@ -23,6 +25,8 @@ public class MqConsumeLog {
 
     private String parseStatus; // OK/ UNSUPPORTED / ERROR
     private String parseNote; // reason
+
+    private Integer httpStatus;
 
     private LocalDateTime createTime;
 }

@@ -9,5 +9,4 @@ public class Mq2dataApplication {
     public static void main(String[] args) {
         SpringApplication.run(Mq2dataApplication.class, args);
     }
-
 }
